@@ -1,0 +1,12 @@
+#ifndef SABLE_KITE_H
+#define SABLE_KITE_H
+
+#include <string>
+#include <vector>
+
+void count_trailing_zero_bits();
+void measure_largest_plus_sign();
+void detect_binary_palindrome();
+void spread_bits_with_zero_gaps();
+
+#endif

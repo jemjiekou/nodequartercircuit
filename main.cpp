@@ -1,0 +1,15 @@
+#include "sable_kite.h"
+
+extern "C" int silver_marble();
+extern "C" void ivory_signal();
+extern "C" void misty_canyon();
+
+int main() {
+    count_trailing_zero_bits();
+    measure_largest_plus_sign();
+    detect_binary_palindrome();
+    spread_bits_with_zero_gaps();
+    ivory_signal();
+    misty_canyon();
+    return silver_marble();
+}
