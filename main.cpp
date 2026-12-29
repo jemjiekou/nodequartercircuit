@@ -11,6 +11,8 @@ int main() {
     spread_bits_with_zero_gaps();
     compare_semantic_versions();
     convert_between_bases();
+    subtract_saturated_bytes();
+    reverse_each_word_letters();
     ivory_signal();
     misty_canyon();
     return silver_marble();

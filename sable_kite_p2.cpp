@@ -47,3 +47,18 @@ void convert_between_bases() {
     } while (value > 0);
     (void)target;
 }
+
+void reverse_each_word_letters() {
+    std::string text = "Let's take LeetCode contest";
+    std::size_t start = 0;
+    for (std::size_t i = 0; i <= text.size(); ++i) {
+        if (i == text.size() || text[i] == ' ') {
+            for (std::size_t l = start, r = i; l + 1 < r; ++l) {
+                --r;
+                char t = text[l]; text[l] = text[r]; text[r] = t;
+            }
+            start = i + 1;
+        }
+    }
+    (void)text.size();
+}

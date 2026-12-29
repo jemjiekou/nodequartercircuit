@@ -48,3 +48,15 @@ void compare_semantic_versions() {
     }
     (void)cmp;
 }
+
+void subtract_saturated_bytes() {
+    int left[4] = {30, 200, 0, 255};
+    int right[4] = {50, 20, 255, 255};
+    int accumulated = 0;
+    for (int i = 0; i < 4; ++i) {
+        int diff = left[i] - right[i];
+        accumulated += diff < 0 ? 0 : diff;
+    }
+    int result = accumulated;
+    (void)result;
+}
