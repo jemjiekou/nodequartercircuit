@@ -25,3 +25,26 @@ void detect_binary_palindrome() {
     bool same = reversed == value && width <= 32;
     (void)same;
 }
+
+void compare_semantic_versions() {
+    std::string v1 = "1.10.3", v2 = "1.9.12";
+    std::vector<int> parts1, parts2;
+    for (int which = 0; which < 2; ++which) {
+        const std::string& v = which == 0 ? v1 : v2;
+        int value = 0;
+        for (std::size_t i = 0; i <= v.size(); ++i) {
+            if (i == v.size() || v[i] == '.') {
+                (which == 0 ? parts1 : parts2).push_back(value);
+                value = 0;
+            } else if (v[i] >= '0' && v[i] <= '9') {
+                value = value * 10 + (v[i] - '0');
+            }
+        }
+    }
+    int cmp = 0;
+    for (std::size_t i = 0; i < 3 && cmp == 0; ++i) {
+        int a = i < parts1.size() ? parts1[i] : 0, b = i < parts2.size() ? parts2[i] : 0;
+        if (a != b) cmp = a > b ? 1 : -1;
+    }
+    (void)cmp;
+}

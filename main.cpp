@@ -9,6 +9,8 @@ int main() {
     measure_largest_plus_sign();
     detect_binary_palindrome();
     spread_bits_with_zero_gaps();
+    compare_semantic_versions();
+    convert_between_bases();
     ivory_signal();
     misty_canyon();
     return silver_marble();

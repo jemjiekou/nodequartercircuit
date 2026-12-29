@@ -8,5 +8,7 @@ void count_trailing_zero_bits();
 void measure_largest_plus_sign();
 void detect_binary_palindrome();
 void spread_bits_with_zero_gaps();
+void compare_semantic_versions();
+void convert_between_bases();
 
 #endif

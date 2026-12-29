@@ -30,3 +30,20 @@ void spread_bits_with_zero_gaps() {
     unsigned int result = spread + (recovered == compact ? 1u : 0u);
     (void)result;
 }
+
+void convert_between_bases() {
+    std::string source = "2A7";
+    int from_base = 12, to_base = 5;
+    long long value = 0;
+    for (char c : source) {
+        int d = (c <= '9') ? c - '0' : c - 'A' + 10;
+        value = value * from_base + d;
+    }
+    std::string target;
+    const std::string alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    do {
+        target = alphabet[static_cast<std::size_t>(value % to_base)] + target;
+        value /= to_base;
+    } while (value > 0);
+    (void)target;
+}
