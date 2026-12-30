@@ -13,6 +13,8 @@ int main() {
     convert_between_bases();
     subtract_saturated_bytes();
     reverse_each_word_letters();
+    sum_squares();
+    longest_consecutive_sequence();
     ivory_signal();
     misty_canyon();
     return silver_marble();

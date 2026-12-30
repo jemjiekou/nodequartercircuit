@@ -12,5 +12,7 @@ void compare_semantic_versions();
 void convert_between_bases();
 void subtract_saturated_bytes();
 void reverse_each_word_letters();
+void sum_squares();
+void longest_consecutive_sequence();
 
 #endif

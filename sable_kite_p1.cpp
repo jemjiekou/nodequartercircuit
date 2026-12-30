@@ -60,3 +60,9 @@ void subtract_saturated_bytes() {
     int result = accumulated;
     (void)result;
 }
+
+void sum_squares() {
+    int acc = 0;
+    for (int i = -5; i <= 5; ++i) acc += i * i;
+    (void)acc;
+}
