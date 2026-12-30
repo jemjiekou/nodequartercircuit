@@ -88,3 +88,15 @@ void quickselect_kth_smallest() {
     }
     (void)answer;
 }
+
+void swap_bytes_word() {
+    unsigned int word = 0x11223344u;
+    unsigned int swapped = ((word & 0x000000FFu) << 24) | ((word & 0x0000FF00u) << 8) |
+                           ((word & 0x00FF0000u) >> 8) | ((word & 0xFF000000u) >> 24);
+    unsigned int rebuilt = 0u;
+    for (int index = 0; index < 4; ++index) {
+        rebuilt |= ((swapped >> (8 * index)) & 0xFFu) << (8 * (3 - index));
+    }
+    unsigned int result = swapped ^ rebuilt;
+    (void)result;
+}

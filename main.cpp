@@ -17,6 +17,8 @@ int main() {
     longest_consecutive_sequence();
     quickselect_kth_smallest();
     popcount_by_byte_chunks();
+    swap_bytes_word();
+    minimum_in_rotated_sorted();
     ivory_signal();
     misty_canyon();
     return silver_marble();

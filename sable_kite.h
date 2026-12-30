@@ -16,5 +16,7 @@ void sum_squares();
 void longest_consecutive_sequence();
 void quickselect_kth_smallest();
 void popcount_by_byte_chunks();
+void swap_bytes_word();
+void minimum_in_rotated_sorted();
 
 #endif
