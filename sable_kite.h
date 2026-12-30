@@ -14,5 +14,7 @@ void subtract_saturated_bytes();
 void reverse_each_word_letters();
 void sum_squares();
 void longest_consecutive_sequence();
+void quickselect_kth_smallest();
+void popcount_by_byte_chunks();
 
 #endif

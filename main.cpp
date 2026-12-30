@@ -15,6 +15,8 @@ int main() {
     reverse_each_word_letters();
     sum_squares();
     longest_consecutive_sequence();
+    quickselect_kth_smallest();
+    popcount_by_byte_chunks();
     ivory_signal();
     misty_canyon();
     return silver_marble();

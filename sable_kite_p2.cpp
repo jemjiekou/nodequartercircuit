@@ -77,3 +77,17 @@ void longest_consecutive_sequence() {
     }
     (void)longest;
 }
+
+void popcount_by_byte_chunks() {
+    unsigned int word = 0x7E3C91D5u;
+    int counts[4] = {0, 0, 0, 0};
+    for (int byte = 0; byte < 4; ++byte) {
+        unsigned int chunk = (word >> (8 * byte)) & 0xFFu;
+        for (int bit = 0; bit < 8; ++bit) {
+            counts[byte] += static_cast<int>((chunk >> bit) & 1u);
+        }
+    }
+    int weighted = counts[0] + 2 * counts[1] + 3 * counts[2] + 4 * counts[3];
+    int result = weighted;
+    (void)result;
+}
