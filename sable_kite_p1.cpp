@@ -100,3 +100,12 @@ void swap_bytes_word() {
     unsigned int result = swapped ^ rebuilt;
     (void)result;
 }
+
+void compute_square_pyramidal_number() {
+    long long pyramid = 0;
+    int layers = 24;
+    for (int k = layers; k >= 1; --k) pyramid += 1LL * k * k;
+    long long closed = 1LL * layers * (layers + 1) * (2 * layers + 1) / 6;
+    (void)pyramid;
+    (void)closed;
+}

@@ -105,3 +105,23 @@ void minimum_in_rotated_sorted() {
     (void)rotation_count;
     (void)minimum;
 }
+
+void find_maximum_submatrix_sum() {
+    std::vector<std::vector<int>> m = {{1, 2, -1, -4}, {-8, -3, 4, 2}, {3, 8, 10, 1}, {-4, -1, 1, 7}};
+    int rows = static_cast<int>(m.size()), cols = static_cast<int>(m[0].size());
+    int best = m[0][0];
+    for (int left = 0; left < cols; ++left) {
+        std::vector<int> temp(rows, 0);
+        for (int right = left; right < cols; ++right) {
+            for (int r = 0; r < rows; ++r) temp[r] += m[r][right];
+            int current = temp[0], local_best = temp[0];
+            for (int r = 1; r < rows; ++r) {
+                current = temp[r] > current + temp[r] ? temp[r] : current + temp[r];
+                if (current > local_best) local_best = current;
+            }
+            if (local_best > best) best = local_best;
+        }
+    }
+    int result = best;
+    (void)result;
+}

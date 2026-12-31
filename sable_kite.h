@@ -18,5 +18,7 @@ void quickselect_kth_smallest();
 void popcount_by_byte_chunks();
 void swap_bytes_word();
 void minimum_in_rotated_sorted();
+void compute_square_pyramidal_number();
+void find_maximum_submatrix_sum();
 
 #endif

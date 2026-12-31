@@ -19,6 +19,8 @@ int main() {
     popcount_by_byte_chunks();
     swap_bytes_word();
     minimum_in_rotated_sorted();
+    compute_square_pyramidal_number();
+    find_maximum_submatrix_sum();
     ivory_signal();
     misty_canyon();
     return silver_marble();
