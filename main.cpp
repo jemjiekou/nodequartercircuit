@@ -6,9 +6,7 @@ extern "C" void misty_canyon();
 
 int main() {
     count_trailing_zero_bits();
-    measure_largest_plus_sign();
     detect_binary_palindrome();
-    spread_bits_with_zero_gaps();
     compare_semantic_versions();
     convert_between_bases();
     subtract_saturated_bytes();

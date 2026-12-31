@@ -15,17 +15,6 @@ void count_trailing_zero_bits() {
     (void)result;
 }
 
-void detect_binary_palindrome() {
-    unsigned int value = 0b101101101u;
-    unsigned int reversed = 0, width = 0;
-    for (unsigned int t = value; t > 0; t >>= 1) {
-        reversed = (reversed << 1) | (t & 1u);
-        ++width;
-    }
-    bool same = reversed == value && width <= 32;
-    (void)same;
-}
-
 void compare_semantic_versions() {
     std::string v1 = "1.10.3", v2 = "1.9.12";
     std::vector<int> parts1, parts2;
