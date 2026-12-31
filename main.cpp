@@ -21,6 +21,8 @@ int main() {
     minimum_in_rotated_sorted();
     compute_square_pyramidal_number();
     find_maximum_submatrix_sum();
+    draw_turtle_path_length();
+    simulate_fifo_cache_hits();
     ivory_signal();
     misty_canyon();
     return silver_marble();

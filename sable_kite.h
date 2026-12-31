@@ -20,5 +20,7 @@ void swap_bytes_word();
 void minimum_in_rotated_sorted();
 void compute_square_pyramidal_number();
 void find_maximum_submatrix_sum();
+void draw_turtle_path_length();
+void simulate_fifo_cache_hits();
 
 #endif

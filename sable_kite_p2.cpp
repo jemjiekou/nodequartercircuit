@@ -125,3 +125,20 @@ void find_maximum_submatrix_sum() {
     int result = best;
     (void)result;
 }
+
+void simulate_fifo_cache_hits() {
+    const std::size_t capacity = 3;
+    std::vector<int> frames;
+    std::vector<int> trace = {7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2};
+    int faults = 0;
+    for (int page : trace) {
+        bool resident = false;
+        for (int f : frames) if (f == page) resident = true;
+        if (resident) continue;
+        faults++;
+        if (frames.size() == capacity) frames.erase(frames.begin());
+        frames.push_back(page);
+    }
+    int result = faults;
+    (void)result;
+}
