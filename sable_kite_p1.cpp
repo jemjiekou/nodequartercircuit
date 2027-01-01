@@ -94,3 +94,20 @@ void draw_turtle_path_length() {
     int result = distance * 100 + manhattan;
     (void)result;
 }
+
+void measure_largest_plus_sign() {
+    const int n = 5;
+    std::vector<std::pair<int, int>> mines = {{4, 2}};
+    std::vector<std::vector<int>> grid(n, std::vector<int>(n, 1));
+    for (auto [r, c] : mines) grid[r][c] = 0;
+    int best = 0;
+    for (int r = 0; r < n; ++r)
+        for (int c = 0; c < n; ++c) {
+            int order = 0;
+            while (r - order >= 0 && r + order < n && c - order >= 0 && c + order < n &&
+                   grid[r - order][c] && grid[r + order][c] && grid[r][c - order] && grid[r][c + order]) order++;
+            if (order > best) best = order;
+        }
+    int result = best;
+    (void)result;
+}

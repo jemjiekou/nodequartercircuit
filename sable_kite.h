@@ -18,5 +18,7 @@ void compute_square_pyramidal_number();
 void find_maximum_submatrix_sum();
 void draw_turtle_path_length();
 void simulate_fifo_cache_hits();
+void measure_largest_plus_sign();
+void spread_bits_with_zero_gaps();
 
 #endif
