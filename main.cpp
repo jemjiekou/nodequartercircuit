@@ -12,11 +12,9 @@ int main() {
     subtract_saturated_bytes();
     reverse_each_word_letters();
     sum_squares();
-    longest_consecutive_sequence();
     quickselect_kth_smallest();
     popcount_by_byte_chunks();
     swap_bytes_word();
-    minimum_in_rotated_sorted();
     compute_square_pyramidal_number();
     find_maximum_submatrix_sum();
     draw_turtle_path_length();

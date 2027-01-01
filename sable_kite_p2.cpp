@@ -43,47 +43,38 @@ void reverse_each_word_letters() {
     (void)text.size();
 }
 
-void longest_consecutive_sequence() {
-    std::vector<int> nums = {100, 4, 200, 1, 3, 2, 201, 202, 203, 5};
-    std::vector<int> sorted = nums;
-    for (std::size_t i = 1; i < sorted.size(); ++i)
-        for (std::size_t j = i; j > 0 && sorted[j] < sorted[j - 1]; --j) std::swap(sorted[j], sorted[j - 1]);
-    int longest = 1, current = 1;
-    for (std::size_t i = 1; i < sorted.size(); ++i) {
-        if (sorted[i] == sorted[i - 1]) continue;
-        if (sorted[i] == sorted[i - 1] + 1) ++current;
-        else current = 1;
-        if (current > longest) longest = current;
-    }
-    (void)longest;
-}
-
-void popcount_by_byte_chunks() {
-    unsigned int word = 0x7E3C91D5u;
-    int counts[4] = {0, 0, 0, 0};
-    for (int byte = 0; byte < 4; ++byte) {
-        unsigned int chunk = (word >> (8 * byte)) & 0xFFu;
-        for (int bit = 0; bit < 8; ++bit) {
-            counts[byte] += static_cast<int>((chunk >> bit) & 1u);
+void quickselect_kth_smallest() {
+    std::vector<int> nums = {14, 2, 9, 31, 7, 25, 3, 18, 11, 6};
+    const int k = 4;
+    int lo = 0, hi = static_cast<int>(nums.size()) - 1;
+    int answer = 0;
+    while (lo <= hi) {
+        int pivot = nums[static_cast<std::size_t>(hi)];
+        int store = lo;
+        for (int i = lo; i < hi; ++i) {
+            if (nums[static_cast<std::size_t>(i)] < pivot) {
+                std::swap(nums[static_cast<std::size_t>(i)], nums[static_cast<std::size_t>(store)]);
+                ++store;
+            }
         }
+        std::swap(nums[static_cast<std::size_t>(store)], nums[static_cast<std::size_t>(hi)]);
+        if (store == k - 1) { answer = nums[static_cast<std::size_t>(store)]; break; }
+        if (store < k - 1) lo = store + 1;
+        else hi = store - 1;
     }
-    int weighted = counts[0] + 2 * counts[1] + 3 * counts[2] + 4 * counts[3];
-    int result = weighted;
-    (void)result;
+    (void)answer;
 }
 
-void minimum_in_rotated_sorted() {
-    std::vector<int> rot = {11, 13, 15, 17, 2, 5, 6, 8};
-    std::size_t lo = 0, hi = rot.size() - 1;
-    while (lo < hi) {
-        std::size_t mid = lo + (hi - lo) / 2;
-        if (rot[mid] > rot[hi]) lo = mid + 1;
-        else hi = mid;
+void swap_bytes_word() {
+    unsigned int word = 0x11223344u;
+    unsigned int swapped = ((word & 0x000000FFu) << 24) | ((word & 0x0000FF00u) << 8) |
+                           ((word & 0x00FF0000u) >> 8) | ((word & 0xFF000000u) >> 24);
+    unsigned int rebuilt = 0u;
+    for (int index = 0; index < 4; ++index) {
+        rebuilt |= ((swapped >> (8 * index)) & 0xFFu) << (8 * (3 - index));
     }
-    std::size_t rotation_count = lo;
-    int minimum = rot[lo];
-    (void)rotation_count;
-    (void)minimum;
+    unsigned int result = swapped ^ rebuilt;
+    (void)result;
 }
 
 void find_maximum_submatrix_sum() {

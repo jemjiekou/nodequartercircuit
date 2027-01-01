@@ -56,37 +56,17 @@ void sum_squares() {
     (void)acc;
 }
 
-void quickselect_kth_smallest() {
-    std::vector<int> nums = {14, 2, 9, 31, 7, 25, 3, 18, 11, 6};
-    const int k = 4;
-    int lo = 0, hi = static_cast<int>(nums.size()) - 1;
-    int answer = 0;
-    while (lo <= hi) {
-        int pivot = nums[static_cast<std::size_t>(hi)];
-        int store = lo;
-        for (int i = lo; i < hi; ++i) {
-            if (nums[static_cast<std::size_t>(i)] < pivot) {
-                std::swap(nums[static_cast<std::size_t>(i)], nums[static_cast<std::size_t>(store)]);
-                ++store;
-            }
+void popcount_by_byte_chunks() {
+    unsigned int word = 0x7E3C91D5u;
+    int counts[4] = {0, 0, 0, 0};
+    for (int byte = 0; byte < 4; ++byte) {
+        unsigned int chunk = (word >> (8 * byte)) & 0xFFu;
+        for (int bit = 0; bit < 8; ++bit) {
+            counts[byte] += static_cast<int>((chunk >> bit) & 1u);
         }
-        std::swap(nums[static_cast<std::size_t>(store)], nums[static_cast<std::size_t>(hi)]);
-        if (store == k - 1) { answer = nums[static_cast<std::size_t>(store)]; break; }
-        if (store < k - 1) lo = store + 1;
-        else hi = store - 1;
     }
-    (void)answer;
-}
-
-void swap_bytes_word() {
-    unsigned int word = 0x11223344u;
-    unsigned int swapped = ((word & 0x000000FFu) << 24) | ((word & 0x0000FF00u) << 8) |
-                           ((word & 0x00FF0000u) >> 8) | ((word & 0xFF000000u) >> 24);
-    unsigned int rebuilt = 0u;
-    for (int index = 0; index < 4; ++index) {
-        rebuilt |= ((swapped >> (8 * index)) & 0xFFu) << (8 * (3 - index));
-    }
-    unsigned int result = swapped ^ rebuilt;
+    int weighted = counts[0] + 2 * counts[1] + 3 * counts[2] + 4 * counts[3];
+    int result = weighted;
     (void)result;
 }
 
